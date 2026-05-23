@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muskan Maroo · Biomedical Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=Instrument+Serif:ital@0;1&family=Figtree:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0d0f14;
+  --bg2:#141720;
+  --bg3:#1c2030;
+  --surface:#212638;
+  --border:rgba(255,255,255,0.08);
+  --border2:rgba(255,255,255,0.14);
+  --ink:#f0f2f7;
+  --ink-muted:#8b93ad;
+  --ink-faint:#4a5270;
+  --accent:#5b8dee;
+  --accent2:#7ed4c8;
+  --warm:#e8916a;
+  --warm2:#f5c97a;
+  --serif:'Instrument Serif',Georgia,serif;
+  --display:'Syne',sans-serif;
+  --body:'Figtree',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 3rem;height:54px;
+  background:rgba(13,15,20,0.8);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+}
+.nav-id{font-family:var(--display);font-size:13px;font-weight:700;letter-spacing:0.06em;color:var(--ink-muted)}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{font-family:var(--display);font-size:12px;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;color:var(--ink-faint);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--ink)}
+
+/* HERO */
+.hero{
+  min-height:100vh;padding-top:54px;
+  display:grid;grid-template-columns:1fr 480px;
+  border-bottom:1px solid var(--border);
+}
+.hero-content{
+  padding:5rem 3.5rem 4rem 3.5rem;
+  display:flex;flex-direction:column;justify-content:center;
+  border-right:1px solid var(--border);
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--display);font-size:11px;font-weight:700;
+  letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--accent2);margin-bottom:1.75rem;
+}
+.eyebrow-dot{width:6px;height:6px;border-radius:50%;background:var(--accent2);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.35}}
+
+h1{
+  font-family:var(--serif);
+  font-size:clamp(3.2rem,5.5vw,5.5rem);
+  line-height:1.0;
+  color:var(--ink);margin-bottom:.3rem;
+}
+h1 .italic{font-style:italic;color:var(--accent)}
+.hero-role{
+  font-family:var(--display);font-size:14px;font-weight:500;
+  letter-spacing:0.08em;text-transform:uppercase;
+  color:var(--ink-muted);margin-bottom:2rem;margin-top:.5rem;
+}
+.hero-desc{
+  font-size:16px;color:var(--ink-muted);line-height:1.8;
+  max-width:500px;margin-bottom:2.5rem;
+}
+.pill-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:2.5rem}
+.pill{
+  font-family:var(--display);font-size:11px;font-weight:600;
+  letter-spacing:0.06em;text-transform:uppercase;
+  padding:5px 12px;border-radius:100px;
+  border:1px solid var(--border2);color:var(--ink-muted);
+}
+.pill.blue{border-color:rgba(91,141,238,0.4);color:var(--accent);background:rgba(91,141,238,0.08)}
+.pill.teal{border-color:rgba(126,212,200,0.4);color:var(--accent2);background:rgba(126,212,200,0.08)}
+.pill.warm{border-color:rgba(232,145,106,0.4);color:var(--warm);background:rgba(232,145,106,0.08)}
+
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.btn-p{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--accent);color:#fff;
+  padding:12px 24px;border-radius:6px;
+  font-family:var(--display);font-size:12px;font-weight:700;
+  letter-spacing:0.07em;text-transform:uppercase;
+  text-decoration:none;transition:background .2s,transform .15s;
+}
+.btn-p:hover{background:#4a7de0;transform:translateY(-2px)}
+.btn-o{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid var(--border2);color:var(--ink-muted);
+  padding:12px 24px;border-radius:6px;
+  font-family:var(--display);font-size:12px;font-weight:700;
+  letter-spacing:0.07em;text-transform:uppercase;
+  text-decoration:none;transition:border-color .2s,color .2s,transform .15s;
+}
+.btn-o:hover{border-color:var(--ink-muted);color:var(--ink);transform:translateY(-2px)}
+
+/* HERO VISUAL PANEL */
+.hero-visual{
+  display:flex;flex-direction:column;
+  padding:3rem 2.5rem;gap:1.5rem;justify-content:center;
+}
+.stat-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat-card{
+  background:var(--bg3);border:1px solid var(--border);border-radius:10px;
+  padding:1.25rem;display:flex;flex-direction:column;gap:4px;
+}
+.stat-n{font-family:var(--serif);font-size:2rem;line-height:1;color:var(--ink)}
+.stat-n span{font-size:1.1rem;color:var(--accent2)}
+.stat-l{font-family:var(--display);font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-faint)}
+
+/* 3D SLICER ILLUSTRATION */
+.slicer-card{
+  background:var(--bg3);border:1px solid var(--border);border-radius:10px;
+  padding:1.25rem;
+}
+.slicer-label{font-family:var(--display);font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:12px}
+
+/* SECTIONS */
+section{padding:5rem 3.5rem;border-top:1px solid var(--border)}
+.sec-header{display:flex;align-items:center;gap:1.5rem;margin-bottom:3rem}
+.sec-num{font-family:var(--display);font-size:11px;font-weight:700;color:var(--ink-faint);letter-spacing:0.1em}
+h2{font-family:var(--serif);font-size:clamp(2rem,3.5vw,3rem);color:var(--ink)}
+h2 em{font-style:italic;color:var(--accent)}
+
+/* SKILLS */
+.skills-layout{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem}
+.skill-group-title{
+  font-family:var(--display);font-size:11px;font-weight:700;
+  letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--accent2);margin-bottom:1.25rem;
+  padding-bottom:10px;border-bottom:1px solid var(--border);
+}
+.skill-row{margin-bottom:1.1rem}
+.skill-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.skill-name{font-size:13px;font-weight:500;color:var(--ink)}
+.skill-tag{
+  font-family:var(--display);font-size:10px;font-weight:600;
+  letter-spacing:0.06em;padding:2px 8px;border-radius:4px;
+}
+.tag-green{background:rgba(126,212,200,0.12);color:var(--accent2)}
+.tag-blue{background:rgba(91,141,238,0.12);color:var(--accent)}
+.tag-warm{background:rgba(232,145,106,0.12);color:var(--warm)}
+.tag-gray{background:rgba(255,255,255,0.06);color:var(--ink-faint)}
+.bar-bg{height:3px;background:rgba(255,255,255,0.07);border-radius:2px}
+.bar-fg{height:3px;border-radius:2px;transition:width 1.4s cubic-bezier(.25,1,.5,1)}
+.bar-blue{background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.bar-teal{background:var(--accent2)}
+.bar-warm{background:var(--warm)}
+.skill-note{font-size:11px;color:var(--ink-faint);margin-top:4px;line-height:1.4}
+
+/* EXPERIENCE */
+.timeline{position:relative;padding-left:2rem}
+.timeline::before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:1px;background:var(--border)}
+.exp-item{position:relative;margin-bottom:2.5rem;padding-left:1.5rem}
+.exp-item::before{
+  content:'';position:absolute;left:-2rem;top:8px;
+  width:8px;height:8px;border-radius:50%;
+  background:var(--accent);border:2px solid var(--bg);
+  box-shadow:0 0 0 3px rgba(91,141,238,0.25);
+}
+.exp-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;gap:1rem;flex-wrap:wrap}
+.exp-title{font-family:var(--display);font-size:15px;font-weight:700;color:var(--ink)}
+.exp-date{font-family:var(--display);font-size:11px;font-weight:600;letter-spacing:0.06em;color:var(--ink-faint);white-space:nowrap}
+.exp-org{font-size:13px;color:var(--accent2);margin-bottom:10px;font-weight:500}
+.exp-bullets{list-style:none;display:flex;flex-direction:column;gap:6px}
+.exp-bullets li{font-size:13px;color:var(--ink-muted);line-height:1.65;padding-left:16px;position:relative}
+.exp-bullets li::before{content:'→';position:absolute;left:0;color:var(--accent);font-size:11px;top:2px}
+
+/* PROJECTS */
+.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.proj-card{
+  background:var(--bg2);border:1px solid var(--border);border-radius:12px;
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:border-color .25s,transform .25s;
+}
+.proj-card:hover{border-color:var(--border2);transform:translateY(-4px)}
+.proj-card.wide{grid-column:span 2}
+.proj-img{height:180px;overflow:hidden;position:relative;background:var(--bg3)}
+.proj-card.wide .proj-img{height:220px}
+.proj-body{padding:1.5rem;display:flex;flex-direction:column;gap:10px;flex:1}
+.proj-tags{display:flex;gap:6px;flex-wrap:wrap}
+.ptag{font-family:var(--display);font-size:10px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;padding:3px 9px;border-radius:4px;border:1px solid var(--border);color:var(--ink-faint)}
+.ptag.hl{border-color:rgba(91,141,238,0.35);color:var(--accent);background:rgba(91,141,238,0.08)}
+.proj-title{font-family:var(--display);font-size:15px;font-weight:700;color:var(--ink)}
+.proj-desc{font-size:13px;color:var(--ink-muted);line-height:1.65}
+.proj-link{
+  margin-top:auto;display:inline-flex;align-items:center;gap:5px;
+  font-family:var(--display);font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;
+  color:var(--accent);text-decoration:none;
+}
+.proj-link:hover{text-decoration:underline}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 340px;gap:4rem;align-items:start}
+.about-text{font-size:15px;color:var(--ink-muted);line-height:1.85}
+.about-text p+p{margin-top:1.1rem}
+.about-text strong{color:var(--ink);font-weight:500}
+.detail-table{display:flex;flex-direction:column;gap:0;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.detail-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:.85rem 1.25rem;
+  border-bottom:1px solid var(--border);
+  font-size:13px;
+}
+.detail-row:last-child{border-bottom:none}
+.dk{font-family:var(--display);font-size:10px;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:var(--ink-faint)}
+.dv{color:var(--ink-muted);text-align:right}
+.dv a{color:var(--accent);text-decoration:none}
+.dv a:hover{text-decoration:underline}
+
+/* CONTACT */
+.contact-band{
+  background:var(--bg2);border-top:1px solid var(--border);
+  padding:4rem 3.5rem;
+  display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;
+}
+.contact-hed{font-family:var(--serif);font-size:clamp(2rem,4vw,3.5rem);color:var(--ink);line-height:1.1}
+.contact-hed em{font-style:italic;color:var(--accent)}
+.contact-links{display:flex;gap:12px;flex-wrap:wrap}
+.c-link{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid var(--border2);color:var(--ink-muted);
+  padding:11px 22px;border-radius:8px;
+  font-family:var(--display);font-size:11px;font-weight:700;
+  letter-spacing:0.07em;text-transform:uppercase;
+  text-decoration:none;transition:all .2s;
+}
+.c-link:hover{border-color:var(--accent);color:var(--accent);background:rgba(91,141,238,0.06)}
+
+footer{
+  background:var(--bg);color:var(--ink-faint);
+  padding:1.25rem 3.5rem;
+  display:flex;justify-content:space-between;align-items:center;
+  font-family:var(--display);font-size:11px;font-weight:600;letter-spacing:0.06em;
+  border-top:1px solid var(--border);
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.hero-content>*{animation:fadeUp .7s both}
+.hero-content>*:nth-child(1){animation-delay:.05s}
+.hero-content>*:nth-child(2){animation-delay:.14s}
+.hero-content>*:nth-child(3){animation-delay:.22s}
+.hero-content>*:nth-child(4){animation-delay:.30s}
+.hero-content>*:nth-child(5){animation-delay:.38s}
+.hero-content>*:nth-child(6){animation-delay:.46s}
+
+@media(max-width:900px){
+  nav{padding:0 1.5rem}
+  .nav-links{display:none}
+  .hero{grid-template-columns:1fr}
+  .hero-content{border-right:none;border-bottom:1px solid var(--border);padding:4rem 1.5rem 2.5rem}
+  .hero-visual{padding:2rem 1.5rem}
+  section{padding:3.5rem 1.5rem}
+  .skills-layout,.proj-grid,.about-grid{grid-template-columns:1fr}
+  .proj-card.wide{grid-column:span 1}
+  .contact-band{padding:3rem 1.5rem}
+  footer{padding:1.25rem 1.5rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-id">Muskan Maroo</span>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ══ HERO ══ -->
+<div class="hero">
+  <div class="hero-content">
+    <div class="eyebrow"><span class="eyebrow-dot"></span> Biomedical Engineer · Quality Systems</div>
+    <h1>Muskan<br><span class="italic">Maroo</span></h1>
+    <div class="hero-role">M.S. Biomedical Engineering · University of Florida</div>
+    <p class="hero-desc">
+      Quality Systems Engineer with expertise in medical device QMS, FDA-compliant documentation, and regulatory affairs. Graduate researcher in neuromuscular signal processing — and a hands-on beginner in 3D Slicer medical image visualization.
+    </p>
+    <div class="pill-row">
+      <span class="pill blue">ISO 13485</span>
+      <span class="pill blue">FDA QMS</span>
+      <span class="pill teal">MATLAB · Python</span>
+      <span class="pill teal">Signal Processing</span>
+      <span class="pill warm">3D Slicer (Beginner)</span>
+    </div>
+    <div class="ctas">
+      <a href="https://www.linkedin.com/in/muskan-maroo" target="_blank" class="btn-p">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4V9h4v1.5"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+      <a href="mailto:muskanmaroo17@gmail.com" class="btn-o">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Email
+      </a>
+      <a href="#projects" class="btn-o">View Work →</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="stat-cards">
+      <div class="stat-card">
+        <div class="stat-n">M.S.<span></span></div>
+        <div class="stat-l">Biomedical Eng.</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-n">QMS<span></span></div>
+        <div class="stat-l">ISO 13485 · FDA</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-n">2<span>+</span></div>
+        <div class="stat-l">Years Research</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-n">3D<span></span></div>
+        <div class="stat-l">Slicer Explorer</div>
+      </div>
+    </div>
+
+    <!-- 3D Slicer beginner illustration -->
+    <div class="slicer-card">
+      <div class="slicer-label">3D Slicer — Learning Journey</div>
+      <!-- SVG illustration of a 3D Slicer-style viewport -->
+      <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;border-radius:6px;display:block">
+        <rect width="400" height="200" fill="#0d1019"/>
+        <!-- Grid lines -->
+        <line x1="133" y1="0" x2="133" y2="200" stroke="#1e2435" stroke-width="1"/>
+        <line x1="266" y1="0" x2="266" y2="200" stroke="#1e2435" stroke-width="1"/>
+        <line x1="0" y1="100" x2="400" y2="100" stroke="#1e2435" stroke-width="1"/>
+        <!-- Panel labels -->
+        <text x="6" y="14" font-family="monospace" font-size="9" fill="#3d4a6a">RED SLICE (Axial)</text>
+        <text x="140" y="14" font-family="monospace" font-size="9" fill="#3d4a6a">YELLOW (Sagittal)</text>
+        <text x="273" y="14" font-family="monospace" font-size="9" fill="#3d4a6a">GREEN (Coronal)</text>
+        <text x="273" y="114" font-family="monospace" font-size="9" fill="#3d4a6a">3D VIEW</text>
+        <!-- Axial panel: brain cross-section oval -->
+        <ellipse cx="66" cy="55" rx="48" ry="38" fill="#1a2240" stroke="#263056" stroke-width="1"/>
+        <ellipse cx="66" cy="55" rx="34" ry="26" fill="#243060" opacity=".7"/>
+        <ellipse cx="66" cy="55" rx="18" ry="14" fill="#2e3d80" opacity=".8"/>
+        <!-- segmentation overlay -->
+        <ellipse cx="66" cy="55" rx="20" ry="16" fill="none" stroke="#5b8dee" stroke-width="1.5" stroke-dasharray="3,2" opacity=".8"/>
+        <line x1="18" y1="55" x2="114" y2="55" stroke="#e85" stroke-width=".6" opacity=".5"/>
+        <line x1="66" y1="17" x2="66" y2="93" stroke="#e85" stroke-width=".6" opacity=".5"/>
+        <!-- Sagittal panel -->
+        <ellipse cx="199" cy="55" rx="38" ry="42" fill="#1a2240" stroke="#263056" stroke-width="1"/>
+        <ellipse cx="199" cy="55" rx="26" ry="30" fill="#243060" opacity=".7"/>
+        <ellipse cx="199" cy="68" rx="10" ry="8" fill="#7ed4c8" opacity=".5"/>
+        <ellipse cx="199" cy="40" rx="14" ry="10" fill="#2e3d80" opacity=".8"/>
+        <line x1="161" y1="55" x2="237" y2="55" stroke="#ff0" stroke-width=".6" opacity=".4"/>
+        <line x1="199" y1="13" x2="199" y2="97" stroke="#ff0" stroke-width=".6" opacity=".4"/>
+        <!-- Coronal panel -->
+        <ellipse cx="332" cy="55" rx="44" ry="36" fill="#1a2240" stroke="#263056" stroke-width="1"/>
+        <ellipse cx="332" cy="55" rx="30" ry="24" fill="#243060" opacity=".7"/>
+        <ellipse cx="316" cy="55" rx="10" ry="12" fill="#2e3d80" opacity=".7"/>
+        <ellipse cx="348" cy="55" rx="10" ry="12" fill="#2e3d80" opacity=".7"/>
+        <ellipse cx="332" cy="55" rx="6" ry="5" fill="#5b8dee" opacity=".6"/>
+        <line x1="288" y1="55" x2="376" y2="55" stroke="#0f0" stroke-width=".6" opacity=".4"/>
+        <line x1="332" y1="19" x2="332" y2="91" stroke="#0f0" stroke-width=".6" opacity=".4"/>
+        <!-- 3D view: simple wireframe head -->
+        <g transform="translate(266,100)">
+          <ellipse cx="67" cy="48" rx="46" ry="36" fill="#141a2e" stroke="#263056" stroke-width="1"/>
+          <!-- skull outline 3d -->
+          <ellipse cx="67" cy="44" rx="32" ry="26" fill="none" stroke="#5b8dee" stroke-width="1" opacity=".5"/>
+          <!-- segmentation surface mesh hints -->
+          <ellipse cx="67" cy="44" rx="20" ry="16" fill="rgba(91,141,238,0.15)" stroke="#5b8dee" stroke-width="1.2" opacity=".7"/>
+          <line x1="35" y1="44" x2="99" y2="44" stroke="#5b8dee" stroke-width=".5" opacity=".3"/>
+          <line x1="67" y1="18" x2="67" y2="70" stroke="#5b8dee" stroke-width=".5" opacity=".3"/>
+          <line x1="47" y1="24" x2="87" y2="64" stroke="#5b8dee" stroke-width=".5" opacity=".2"/>
+          <line x1="87" y1="24" x2="47" y2="64" stroke="#5b8dee" stroke-width=".5" opacity=".2"/>
+          <!-- rotating marker -->
+          <circle cx="67" cy="28" r="3" fill="#7ed4c8" opacity=".9"/>
+          <text x="43" y="88" font-family="monospace" font-size="8" fill="#3d5a8a">LEARNING MODE</text>
+        </g>
+        <!-- Bottom bar -->
+        <rect x="0" y="188" width="400" height="12" fill="#0a0d18"/>
+        <text x="6" y="197" font-family="monospace" font-size="7" fill="#2a3560">3D Slicer 5.x  ·  DICOM loaded  ·  Segment Editor active  ·  Beginner explorer ✦</text>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SKILLS ══ -->
+<section id="skills">
+  <div class="sec-header">
+    <span class="sec-num">01 —</span>
+    <h2>Skills &amp; <em>Expertise</em></h2>
+  </div>
+  <div class="skills-layout">
+    <div>
+      <div class="skill-group-title">Quality &amp; Regulatory</div>
+      <div class="skill-row">
+        <div class="skill-top"><span class="skill-name">SOP Development &amp; QMS Design</span><span class="skill-tag tag-green">Proficient</span></div>
+        <div class="bar-bg"><div class="bar-fg bar-teal" style="width:78%"></div></div>
+        <div class="skill-note">Built full QMS framework for an FDA-regulated medical device from scratch.</div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-top"><span class="skill-name">Design History File (DHF)</span><span class="skill-tag tag-green">Proficient</span></div>
+        <div class="bar-bg"><div class="bar-fg bar-teal" style="width:72%"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-top"><span class="skill-name">ISO 13485 Alignment</span><span class="skill-tag tag-green">Proficient</span></div>
+        <div class="bar-bg"><div class="bar-fg bar-teal" style="width:68%"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-top"><span class="skill-name">FDA Pathway &amp; Risk Mgmt</span><span class="skill-tag tag-blue">Developing</span></div>
+        <div class="bar-bg"><div class="bar-fg bar-blue" style="width:55%"></div></div>
+      </div>
+
+      <div class="skill-group-title" style="margin-top:2rem">Medical Imaging</div>
+      <div class="skill-row">
+        <div class="skill-top"><span class="skill-name">3D Slicer</span><span class="skill-tag tag-warm">Beginner</span></div>
+        <div class="bar-bg"><div class="bar-fg bar-warm" style="width:22%"></div></div>
+        <div class="skill-note">Actively learning: DICOM loading, Segment Editor, volume rendering basics. ~0–1 yr.</div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-top"><span class="skill-name">ITK-SNAP / OsiriX</span><span class="skill-tag tag-warm">Beginner</span></div>
+        <div class="bar-bg"><div class="bar-fg bar-warm" style="width:20%"></div></div>
+        <div class="skill-note">Exposure through coursework; building familiarity with active contour tools.</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="skill-group-title">Data &amp; Engineering</div>
+      <div class="skill-row">
+        <div class="skill-top"><span class="skill-name">MATLAB</span><span class="skill-tag tag-green">Proficient</span></div>
+        <div class="bar-bg"><div class="bar-fg bar-teal" style="width:82%"></div></div>
+        <div class="skill-note">Signal processing, statistical analysis, automation pipelines for neuromuscular research.</div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-top"><span class="skill-name">Python</span><span class="skill-tag tag-blue">Developing</span></div>
+        <div class="bar-bg"><div class="bar-fg bar-blue" style="width:58%"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-top"><span class="skill-name">R Programming</span><span class="skill-tag tag-blue">Developing</span></div>
+        <div class="bar-bg"><div class="bar-fg bar-blue" style="width:50%"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-top"><span class="skill-name">Excel (Advanced)</span><span class="skill-tag tag-green">Proficient</span></div>
+        <div class="bar-bg"><div class="bar-fg bar-teal" style="width:75%"></div></div>
+      </div>
+
+      <div class="skill-group-title" style="margin-top:2rem">Engineering Tools</div>
+      <div class="skill-row">
+        <div class="skill-top"><span class="skill-name">Fusion 360 / SolidWorks</span><span class="skill-tag tag-blue">Developing</span></div>
+        <div class="bar-bg"><div class="bar-fg bar-blue" style="width:48%"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-top"><span class="skill-name">Biomedical Sensors &amp; Instrumentation</span><span class="skill-tag tag-green">Proficient</span></div>
+        <div class="bar-bg"><div class="bar-fg bar-teal" style="width:70%"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-top"><span class="skill-name">Arduino / Circuit Design</span><span class="skill-tag tag-gray">Familiar</span></div>
+        <div class="bar-bg"><div class="bar-fg" style="width:35%;background:#4a5270"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ EXPERIENCE ══ -->
+<section id="experience">
+  <div class="sec-header">
+    <span class="sec-num">02 —</span>
+    <h2>Work <em>Experience</em></h2>
+  </div>
+  <div class="timeline">
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <div class="exp-title">Quality Systems Engineer — Medical Device Documentation</div>
+        <div class="exp-date">Jan 2026 – May 2026</div>
+      </div>
+      <div class="exp-org">Human Motor Neuroscience Lab · University of Florida</div>
+      <ul class="exp-bullets">
+        <li>Designed and implemented a full QMS framework for a voice-based neuro-motor medical device using Excel and Fusion 360, ensuring FDA compliance and establishing consistent validation processes.</li>
+        <li>Supported regulatory pathway definition, software classification, and device risk categorization using FDA guidance and MATLAB risk-analysis scripts.</li>
+      </ul>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <div class="exp-title">Graduate Researcher</div>
+        <div class="exp-date">May 2025 – May 2026</div>
+      </div>
+      <div class="exp-org">Human Motor Neuroscience Lab · University of Florida</div>
+      <ul class="exp-bullets">
+        <li>Conducted neuromuscular and motor-control experiments using biomedical sensors, then analyzed data in MATLAB and Python to reveal muscle-activation patterns.</li>
+        <li>Built automated feature-extraction and validation pipelines, cutting processing time and ensuring reproducible research analysis.</li>
+      </ul>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <div class="exp-title">Grader — Biomedical Instrumentation (BME4503)</div>
+        <div class="exp-date">Aug 2025 – May 2026</div>
+      </div>
+      <div class="exp-org">University of Florida</div>
+      <ul class="exp-bullets">
+        <li>Evaluated lab reports using standardized rubrics and Excel, providing detailed technical feedback to improve students' data reporting and engineering communication.</li>
+      </ul>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <div class="exp-title">Biomedical Intern</div>
+        <div class="exp-date">Dec 2022 – Jan 2023</div>
+      </div>
+      <div class="exp-org">TBS India — Telematic &amp; Biomedical Services</div>
+      <ul class="exp-bullets">
+        <li>Performed preventive maintenance, calibration, and troubleshooting of hospital equipment per ISO 13485 guidelines, reducing downtime and ensuring regulatory compliance.</li>
+        <li>Maintained service records, compliance logs, and safety inspection documentation in a centralized database.</li>
+      </ul>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <div class="exp-title">Research Intern — Nanocomposite Biosensors</div>
+        <div class="exp-date">Jun 2023 – Sep 2023</div>
+      </div>
+      <div class="exp-org">Manipal Institute of Technology, India</div>
+      <ul class="exp-bullets">
+        <li>Developed nanomaterial-based biosensors using SolidWorks; tested conductivity and pH sensitivity and documented validation results using MATLAB statistical analysis.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ PROJECTS ══ -->
+<section id="projects">
+  <div class="sec-header">
+    <span class="sec-num">03 —</span>
+    <h2>Key <em>Projects</em></h2>
+  </div>
+  <div class="proj-grid">
+
+    <!-- PROJECT 1: QMS - wide + illustrated -->
+    <div class="proj-card wide">
+      <div class="proj-img">
+        <svg viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+          <rect width="760" height="220" fill="#131825"/>
+          <!-- Document flow illustration -->
+          <g opacity=".9">
+            <!-- Doc cards -->
+            <rect x="40" y="30" width="100" height="130" rx="6" fill="#1c2438" stroke="#263056" stroke-width="1"/>
+            <rect x="48" y="42" width="84" height="8" rx="2" fill="#263870"/>
+            <rect x="48" y="56" width="60" height="5" rx="2" fill="#1e2d5a"/>
+            <rect x="48" y="66" width="72" height="5" rx="2" fill="#1e2d5a"/>
+            <rect x="48" y="76" width="50" height="5" rx="2" fill="#1e2d5a"/>
+            <rect x="48" y="86" width="66" height="5" rx="2" fill="#1e2d5a"/>
+            <rect x="48" y="100" width="84" height="24" rx="3" fill="#5b8dee" opacity=".25"/>
+            <text x="90" y="116" font-family="monospace" font-size="8" fill="#5b8dee" text-anchor="middle">SOP</text>
+            <text x="90" y="174" font-family="monospace" font-size="8" fill="#4a5580" text-anchor="middle">Design Controls</text>
+
+            <rect x="170" y="20" width="100" height="140" rx="6" fill="#1c2438" stroke="#263056" stroke-width="1"/>
+            <rect x="178" y="32" width="84" height="8" rx="2" fill="#2a3870"/>
+            <rect x="178" y="46" width="60" height="5" rx="2" fill="#1e2d5a"/>
+            <rect x="178" y="56" width="72" height="5" rx="2" fill="#1e2d5a"/>
+            <rect x="178" y="66" width="50" height="5" rx="2" fill="#1e2d5a"/>
+            <rect x="178" y="76" width="66" height="5" rx="2" fill="#1e2d5a"/>
+            <rect x="178" y="86" width="66" height="5" rx="2" fill="#1e2d5a"/>
+            <rect x="178" y="110" width="84" height="24" rx="3" fill="#7ed4c8" opacity=".2"/>
+            <text x="220" y="126" font-family="monospace" font-size="8" fill="#7ed4c8" text-anchor="middle">DHF</text>
+            <text x="220" y="174" font-family="monospace" font-size="8" fill="#4a5580" text-anchor="middle">History File</text>
+
+            <rect x="300" y="35" width="100" height="125" rx="6" fill="#1c2438" stroke="#263056" stroke-width="1"/>
+            <rect x="308" y="47" width="84" height="8" rx="2" fill="#2d3060"/>
+            <rect x="308" y="61" width="60" height="5" rx="2" fill="#1e2d5a"/>
+            <rect x="308" y="71" width="72" height="5" rx="2" fill="#1e2d5a"/>
+            <rect x="308" y="81" width="50" height="5" rx="2" fill="#1e2d5a"/>
+            <rect x="308" y="104" width="84" height="24" rx="3" fill="#e8916a" opacity=".2"/>
+            <text x="350" y="120" font-family="monospace" font-size="8" fill="#e8916a" text-anchor="middle">RISK FILE</text>
+            <text x="350" y="174" font-family="monospace" font-size="8" fill="#4a5580" text-anchor="middle">Risk Management</text>
+
+            <!-- Arrows -->
+            <path d="M140 85 L170 85" stroke="#5b8dee" stroke-width="1.5" marker-end="url(#arr)" opacity=".6"/>
+            <path d="M270 85 L300 85" stroke="#7ed4c8" stroke-width="1.5" marker-end="url(#arr2)" opacity=".6"/>
+
+            <!-- ISO badge -->
+            <rect x="430" y="40" width="130" height="70" rx="8" fill="#1a2240" stroke="#5b8dee" stroke-width="1.5"/>
+            <text x="495" y="65" font-family="monospace" font-size="11" fill="#5b8dee" text-anchor="middle" font-weight="bold">ISO 13485</text>
+            <text x="495" y="82" font-family="monospace" font-size="8" fill="#3d5a8a" text-anchor="middle">Quality Management</text>
+            <text x="495" y="98" font-family="monospace" font-size="8" fill="#3d5a8a" text-anchor="middle">Systems — Medical Devices</text>
+
+            <!-- FDA badge -->
+            <rect x="580" y="40" width="130" height="70" rx="8" fill="#1a2a1a" stroke="#7ed4c8" stroke-width="1.5"/>
+            <text x="645" y="62" font-family="monospace" font-size="11" fill="#7ed4c8" text-anchor="middle" font-weight="bold">FDA 21 CFR</text>
+            <text x="645" y="79" font-family="monospace" font-size="8" fill="#2d5a40" text-anchor="middle">Part 820</text>
+            <text x="645" y="95" font-family="monospace" font-size="8" fill="#2d5a40" text-anchor="middle">Quality System Reg.</text>
+
+            <!-- timeline bar -->
+            <rect x="40" y="190" width="670" height="4" rx="2" fill="#1c2438"/>
+            <rect x="40" y="190" width="500" height="4" rx="2" fill="#5b8dee" opacity=".7"/>
+            <text x="40" y="210" font-family="monospace" font-size="8" fill="#4a5580">Jan 2026</text>
+            <text x="680" y="210" font-family="monospace" font-size="8" fill="#4a5580">May 2026</text>
+            <text x="295" y="210" font-family="monospace" font-size="8" fill="#5b8dee" text-anchor="middle">QMS Implemented — Audit Passed</text>
+          </g>
+          <defs>
+            <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#5b8dee" opacity=".6"/></marker>
+            <marker id="arr2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#7ed4c8" opacity=".6"/></marker>
+          </defs>
+        </svg>
+      </div>
+      <div class="proj-body">
+        <div class="proj-tags">
+          <span class="ptag hl">Capstone</span>
+          <span class="ptag">QMS</span>
+          <span class="ptag">ISO 13485</span>
+          <span class="ptag">FDA</span>
+          <span class="ptag">DHF</span>
+        </div>
+        <div class="proj-title">QMS Documentation for Voice-Based Neuro-Motor Medical Device</div>
+        <div class="proj-desc">Built complete SOPs, Design History File, and risk management documentation for a prototype voice-based medical device at the UF Human Motor Neuroscience Lab. Ensured FDA-compliant documentation that passed internal audits and aligned with ISO 13485 standards. Clarified regulatory pathway, software classification, and risk categorization using MATLAB scripts.</div>
+      </div>
+    </div>
+
+    <!-- PROJECT 2: Voice Biomarkers -->
+    <div class="proj-card">
+      <div class="proj-img">
+        <svg viewBox="0 0 360 180" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+          <rect width="360" height="180" fill="#0e1420"/>
+          <!-- waveform illustration -->
+          <g transform="translate(20,90)" opacity=".9">
+            <path d="M0,0 Q10,-40 20,0 Q30,40 40,0 Q50,-50 60,-10 Q70,30 80,-5 Q90,-45 100,0 Q110,35 120,5 Q130,-30 140,0 Q150,38 160,8 Q170,-28 180,0 Q190,32 200,0 Q210,-20 220,10 Q230,38 240,0 Q250,-42 260,0 Q270,35 280,0 Q290,-15 300,5 Q310,28 320,0" stroke="#5b8dee" stroke-width="1.8" fill="none" opacity=".8"/>
+            <path d="M0,0 Q15,-15 30,0 Q45,20 60,5 Q75,-10 90,0 Q105,18 120,3 Q135,-14 150,0 Q165,16 180,2 Q195,-13 210,0 Q225,14 240,2 Q255,-11 270,0 Q285,12 300,2 Q315,-8 320,0" stroke="#7ed4c8" stroke-width="1.2" fill="none" opacity=".6"/>
+          </g>
+          <!-- FFT bars -->
+          <g transform="translate(30,140)">
+            <rect x="0" y="-60" width="8" height="60" rx="2" fill="#5b8dee" opacity=".5"/>
+            <rect x="14" y="-40" width="8" height="40" rx="2" fill="#5b8dee" opacity=".5"/>
+            <rect x="28" y="-80" width="8" height="80" rx="2" fill="#5b8dee" opacity=".7"/>
+            <rect x="42" y="-30" width="8" height="30" rx="2" fill="#5b8dee" opacity=".4"/>
+            <rect x="56" y="-55" width="8" height="55" rx="2" fill="#7ed4c8" opacity=".6"/>
+            <rect x="70" y="-70" width="8" height="70" rx="2" fill="#7ed4c8" opacity=".7"/>
+            <rect x="84" y="-25" width="8" height="25" rx="2" fill="#5b8dee" opacity=".4"/>
+            <rect x="98" y="-45" width="8" height="45" rx="2" fill="#5b8dee" opacity=".5"/>
+          </g>
+          <text x="180" y="30" font-family="monospace" font-size="9" fill="#3d5a8a" text-anchor="middle">VOICE BIOMARKERS — Neurological Assessment</text>
+          <text x="180" y="168" font-family="monospace" font-size="8" fill="#3d5a8a" text-anchor="middle">eachristou.com · MATLAB + Python pipeline</text>
+        </svg>
+      </div>
+      <div class="proj-body">
+        <div class="proj-tags">
+          <span class="ptag hl">Research</span>
+          <span class="ptag">Signal Processing</span>
+          <span class="ptag">MATLAB</span>
+          <span class="ptag">Python</span>
+        </div>
+        <div class="proj-title">Voice Biomarkers for Neurological Assessment</div>
+        <div class="proj-desc">Structured datasets and documentation to support neurological validation studies using voice as a biomarker. Built automated feature-extraction pipelines in MATLAB and Python for reproducible muscle-activation pattern analysis.</div>
+        <a href="https://eachristou.com" target="_blank" class="proj-link">eachristou.com →</a>
+      </div>
+    </div>
+
+    <!-- PROJECT 3: Drug Delivery -->
+    <div class="proj-card">
+      <div class="proj-img">
+        <svg viewBox="0 0 360 180" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+          <rect width="360" height="180" fill="#0e1a14"/>
+          <!-- Kinetics release curve -->
+          <g transform="translate(40,150)">
+            <line x1="0" y1="0" x2="280" y2="0" stroke="#1e3228" stroke-width="1"/>
+            <line x1="0" y1="0" x2="0" y2="-110" stroke="#1e3228" stroke-width="1"/>
+            <!-- burst + sustained release curve -->
+            <path d="M0,0 Q20,-90 50,-95 Q80,-98 120,-96 Q160,-94 200,-93 Q240,-92 280,-91" stroke="#7ed4c8" stroke-width="2" fill="none"/>
+            <!-- area under curve -->
+            <path d="M0,0 Q20,-90 50,-95 Q80,-98 120,-96 Q160,-94 200,-93 Q240,-92 280,-91 L280,0 Z" fill="#7ed4c8" opacity=".1"/>
+            <!-- data points -->
+            <circle cx="0" cy="0" r="3" fill="#7ed4c8"/>
+            <circle cx="50" cy="-95" r="3" fill="#7ed4c8"/>
+            <circle cx="100" cy="-97" r="3" fill="#7ed4c8"/>
+            <circle cx="150" cy="-95" r="3" fill="#7ed4c8"/>
+            <circle cx="200" cy="-93" r="3" fill="#7ed4c8"/>
+            <circle cx="250" cy="-92" r="3" fill="#7ed4c8"/>
+            <circle cx="280" cy="-91" r="3" fill="#7ed4c8"/>
+            <!-- axis labels -->
+            <text x="140" y="14" font-family="monospace" font-size="8" fill="#2d5a40" text-anchor="middle">Time (hours)</text>
+            <text x="-30" y="-50" font-family="monospace" font-size="8" fill="#2d5a40" text-anchor="middle" transform="rotate(-90,-30,-50)">Drug Released %</text>
+          </g>
+          <!-- Hydrogel dots -->
+          <circle cx="260" cy="55" r="28" fill="#1a2e22" stroke="#7ed4c8" stroke-width="1" opacity=".6"/>
+          <circle cx="260" cy="55" r="16" fill="#7ed4c8" opacity=".1"/>
+          <circle cx="253" cy="48" r="4" fill="#7ed4c8" opacity=".5"/>
+          <circle cx="267" cy="62" r="3" fill="#7ed4c8" opacity=".4"/>
+          <circle cx="258" cy="63" r="2" fill="#e8916a" opacity=".6"/>
+          <circle cx="270" cy="48" r="2" fill="#e8916a" opacity=".5"/>
+          <text x="260" y="96" font-family="monospace" font-size="8" fill="#2d5a40" text-anchor="middle">Hydrogel Matrix</text>
+          <text x="140" y="20" font-family="monospace" font-size="9" fill="#2d5a40" text-anchor="middle">DRUG DELIVERY — Controlled Release Kinetics</text>
+        </svg>
+      </div>
+      <div class="proj-body">
+        <div class="proj-tags">
+          <span class="ptag hl">Research</span>
+          <span class="ptag">MATLAB</span>
+          <span class="ptag">Statistical Analysis</span>
+        </div>
+        <div class="proj-title">Drug Delivery Hydrogels — Controlled Release Modeling</div>
+        <div class="proj-desc">Modeled controlled release kinetics of drug delivery hydrogels and validated experimental results using statistical analysis in MATLAB. Documented reproducible validation procedures and release-rate modeling.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ ABOUT ══ -->
+<section id="about">
+  <div class="sec-header">
+    <span class="sec-num">04 —</span>
+    <h2>About <em>Me</em></h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm a biomedical engineering graduate student at the University of Florida, specializing in <strong>medical device quality systems and regulatory affairs</strong>. My graduate work has centered on building FDA-compliant QMS infrastructure for a novel voice-based neuro-motor device — from SOPs and Design History Files to risk management documentation.</p>
+      <p>As a researcher in the Human Motor Neuroscience Lab, I combine <strong>biomedical sensor instrumentation</strong> with MATLAB and Python pipelines to automate analysis of neuromuscular data — work that demands both engineering rigor and scientific reproducibility.</p>
+      <p>I'm also actively expanding into <strong>3D medical image visualization</strong>. I'm a genuine beginner with 3D Slicer and ITK-SNAP — learning to segment anatomy from MRI/CT volumes as I build this skill set alongside my regulatory background.</p>
+      <p>I'm seeking roles in medical device quality, regulatory affairs, or biomedical research — ideally where my documentation and analytical skills complement growing imaging knowledge. I'm on OPT/CPT and will require a DSO offer letter.</p>
+    </div>
+    <div>
+      <div class="detail-table">
+        <div class="detail-row"><span class="dk">Institution</span><span class="dv">University of Florida</span></div>
+        <div class="detail-row"><span class="dk">Degree</span><span class="dv">M.S. Biomedical Engineering</span></div>
+        <div class="detail-row"><span class="dk">Expected</span><span class="dv">May 2026</span></div>
+        <div class="detail-row"><span class="dk">Undergrad</span><span class="dv">B.Tech BME, Manipal Institute of Technology</span></div>
+        <div class="detail-row"><span class="dk">3D Slicer</span><span class="dv">Beginner (0–1 yr)</span></div>
+        <div class="detail-row"><span class="dk">Visa</span><span class="dv">OPT / CPT · DSO letter required</span></div>
+        <div class="detail-row"><span class="dk">Phone</span><span class="dv">(352) 642-5577</span></div>
+        <div class="detail-row"><span class="dk">LinkedIn</span><span class="dv"><a href="https://www.linkedin.com/in/muskan-maroo" target="_blank">muskan-maroo</a></span></div>
+        <div class="detail-row"><span class="dk">Email</span><span class="dv"><a href="mailto:muskanmaroo17@gmail.com">muskanmaroo17@gmail.com</a></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTACT ══ -->
+<div class="contact-band" id="contact">
+  <div class="contact-hed">Open to<br><em>opportunities.</em></div>
+  <div class="contact-links">
+    <a href="mailto:muskanmaroo17@gmail.com" class="c-link">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      muskanmaroo17@gmail.com
+    </a>
+    <a href="https://www.linkedin.com/in/muskan-maroo" target="_blank" class="c-link">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4V9h4v1.5"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      LinkedIn
+    </a>
+    <a href="tel:3526425577" class="c-link">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.14 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.05 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      (352) 642-5577
+    </a>
+  </div>
+</div>
+
+<footer>
+  <span>© 2026 Muskan Maroo</span>
+  <span>Biomedical Engineering · University of Florida</span>
+</footer>
+
+</body>
+</html>
